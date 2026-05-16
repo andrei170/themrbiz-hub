@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For David &middot; MarketMakerCRE Funnel Audit &middot; AG1 Consulting</title>
+<meta name="description" content="Built for David Bizousky. Five bottlenecks inside the MarketMakerCRE setup ranked by revenue impact. The build plan that recovers that deal flow.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="MarketMakerCRE Funnel Audit &middot; For David &middot; AG1 Consulting">
+<meta property="og:description" content="Five bottlenecks inside the MarketMakerCRE setup. The plan to close them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrei170.github.io/themrbiz-hub/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg-deep:#000000;
+    --bg-elev:#0A0A0F;
+    --bg-card:rgba(10,10,20,0.80);
+    --gold:#C9973A;
+    --gold-bright:#D4A84B;
+    --gold-dim:#B8922E;
+    --text-primary:#F5F5F0;
+    --text-secondary:#A8A49C;
+    --text-muted:#6A665D;
+    --border:rgba(201,151,58,0.18);
+    --border-strong:rgba(201,151,58,0.42);
+    --accent-soft:rgba(201,151,58,0.07);
+    --loss-red:#C44545;
+    --loss-red-bright:#E36161;
+    --loss-soft:rgba(196,69,69,0.08);
+    --loss-border:rgba(196,69,69,0.35)
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg-deep);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 12% 4%,rgba(201,151,58,0.07),transparent 44%),radial-gradient(circle at 86% 88%,rgba(201,151,58,0.05),transparent 44%);pointer-events:none;z-index:0}
+  .container{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .container-narrow{max-width:800px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-0.01em;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;padding:15px 0;background:rgba(0,0,0,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);z-index:100}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 28px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;letter-spacing:0.06em;color:var(--text-primary)}
+  .logo span{color:var(--gold)}
+  .nav-cta{padding:9px 22px;background:var(--gold);color:#000;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.3s ease}
+  .nav-cta:hover{background:var(--gold-bright);transform:translateY(-1px)}
+
+  /* HERO */
+  .hero{padding:136px 0 64px;text-align:center}
+  .eyebrow{display:inline-block;padding:8px 18px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:100px;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:30px}
+  .hero h1{font-size:clamp(36px,5.2vw,62px);line-height:1.07;margin-bottom:20px;color:var(--text-primary);max-width:920px;margin-left:auto;margin-right:auto;text-wrap:balance}
+  .hero h1 em{color:var(--gold);font-style:italic;font-weight:400}
+  .hero-sub{font-size:18px;color:var(--text-secondary);max-width:680px;margin:0 auto 16px;line-height:1.65;text-wrap:pretty}
+  .hero-meta{margin:0 auto 36px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted)}
+  .hero-meta span{margin:0 14px}
+  .cta-primary{display:inline-block;padding:18px 44px;background:var(--gold);color:#000;border-radius:2px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;box-shadow:0 12px 32px rgba(201,151,58,0.28)}
+  .cta-primary:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 16px 40px rgba(201,151,58,0.38)}
+  .hero-trust{margin-top:24px;font-size:12px;color:var(--text-muted);font-style:italic;letter-spacing:0.04em}
+
+  /* PROOF BAR */
+  .proof-bar{padding:28px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:40px}
+  .proof-bar-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .proof-item{text-align:center;padding:0 20px;border-right:1px solid var(--border)}
+  .proof-item:last-child{border-right:0}
+  .proof-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);font-weight:600;line-height:1;margin-bottom:6px}
+  .proof-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted)}
+  @media(max-width:760px){.proof-bar-inner{grid-template-columns:repeat(2,1fr);gap:16px}.proof-item{border-right:0;border-bottom:1px solid var(--border);padding:12px 8px}}
+
+  /* SECTIONS */
+  section{padding:72px 0}
+  .section-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .section-title{font-size:clamp(28px,3.8vw,46px);margin-bottom:18px;max-width:880px}
+  .section-title em{color:var(--gold);font-style:italic;font-weight:400}
+  .section-sub{font-size:17px;color:var(--text-secondary);max-width:760px;margin-bottom:36px;line-height:1.65}
+  .section-sub strong{color:var(--text-primary);font-weight:600}
+  .centered{text-align:center;margin-left:auto;margin-right:auto}
+
+  /* OVERVIEW PROSE */
+  .overview-prose p{font-size:17px;color:var(--text-secondary);max-width:780px;margin-bottom:14px;line-height:1.7}
+  .overview-prose strong{color:var(--text-primary);font-weight:600}
+  .overview-prose em{color:var(--gold-bright);font-style:italic}
+
+  /* BOTTLENECK CARDS */
+  .bot-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:32px}
+  .bot-card{padding:36px 32px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;backdrop-filter:blur(12px)}
+  .bot-card .impact-tag{display:inline-block;padding:5px 12px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:2px;font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .bot-card .num{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);font-weight:600;line-height:1;display:inline-block;margin-right:14px;vertical-align:baseline}
+  .bot-card h3{font-size:23px;color:var(--text-primary);display:inline-block;vertical-align:baseline;max-width:calc(100% - 70px)}
+  .bot-card p{color:var(--text-secondary);font-size:15px;line-height:1.7;margin-top:14px;margin-bottom:14px}
+  .cost-callout{margin-top:18px;padding:18px 22px;background:var(--loss-soft);border-left:3px solid var(--loss-red);border-radius:2px;line-height:1.65}
+  .cost-callout .cost-label{display:block;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--loss-red-bright);margin-bottom:8px;font-weight:600}
+  .cost-callout p{color:#d8a8a8;font-size:14px;margin:0;line-height:1.7}
+  .cost-callout strong{color:var(--loss-red-bright);font-weight:600}
+  .bot-card .impact{margin-top:18px;padding-top:18px;border-top:1px solid var(--border);font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold-bright);font-style:italic;line-height:1.5}
+
+  /* FEATURED DELIVERABLE */
+  .deliverable-featured{margin-top:32px;margin-bottom:18px;padding:0;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:3px;backdrop-filter:blur(8px);overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;gap:0;transition:all 0.3s ease;text-decoration:none}
+  @media(max-width:760px){.deliverable-featured{grid-template-columns:1fr}}
+  .deliverable-featured:hover{transform:translateY(-2px)}
+  .deliverable-featured .featured-thumb-wrap{position:relative;overflow:hidden;border-right:1px solid var(--border);background:linear-gradient(135deg,#0A0A0F,#000000)}
+  @media(max-width:760px){.deliverable-featured .featured-thumb-wrap{border-right:0;border-bottom:1px solid var(--border)}}
+  .featured-thumb-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;height:100%;min-height:240px;padding:32px;text-align:center}
+  .featured-thumb-placeholder .ph-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+  .featured-thumb-placeholder .ph-headline{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--text-primary);line-height:1.2;margin-bottom:14px}
+  .featured-thumb-placeholder .ph-sub{font-size:11px;letter-spacing:0.08em;color:var(--text-muted);font-style:italic}
+  .deliverable-featured .featured-overlay{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.85));font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);text-align:center;font-weight:600}
+  .deliverable-featured .featured-info{padding:32px 30px;display:flex;flex-direction:column;justify-content:center}
+  .deliverable-featured .tag{display:inline-block;padding:4px 12px;background:var(--gold);color:#000;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;align-self:flex-start}
+  .deliverable-featured h3{font-size:26px;margin-bottom:12px;color:var(--text-primary);font-weight:500}
+  .deliverable-featured p{color:var(--text-secondary);font-size:14px;line-height:1.7;margin-bottom:18px}
+  .deliverable-featured .view-link{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-top:1px solid var(--border);padding-top:14px;margin-top:auto;align-self:flex-start;width:100%}
+  .deliverable-featured:hover .view-link{color:var(--gold-bright)}
+
+  /* VSL */
+  .vsl-wrap{margin-top:36px;padding:40px 32px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:3px;text-align:center}
+  .vsl-poster{width:100%;max-width:720px;aspect-ratio:16/9;background:linear-gradient(135deg,#0A0A0F 0%,#1A1A2E 50%,rgba(201,151,58,0.08) 100%);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 22px;border:1px solid var(--border-strong);position:relative;overflow:hidden}
+  .vsl-poster::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(201,151,58,0.09),transparent 60%)}
+  .vsl-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;position:relative}
+  .vsl-headline{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.8vw,30px);color:var(--text-primary);line-height:1.2;margin-bottom:8px;max-width:480px;padding:0 20px;position:relative;text-align:center}
+  .vsl-sub-text{font-size:12px;color:var(--text-muted);font-style:italic;position:relative;padding:0 20px;text-align:center}
+  .vsl-play-ring{width:80px;height:80px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:20px auto 0;cursor:pointer;transition:all 0.3s ease;position:relative;box-shadow:0 8px 28px rgba(201,151,58,0.4)}
+  .vsl-play-ring:hover{background:var(--gold-bright);transform:scale(1.06)}
+  .vsl-play-ring::after{content:'';border-style:solid;border-width:13px 0 13px 24px;border-color:transparent transparent transparent #000;margin-left:6px}
+  .vsl-caption{font-size:13px;color:var(--text-muted);font-style:italic;margin-top:0}
+  .vsl-attr{display:inline-block;margin-top:18px;padding:8px 18px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:100px;font-size:11px;color:var(--gold-bright);letter-spacing:0.1em}
+
+  /* FOUNDER CARD */
+  .founder-card{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding:40px 36px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:3px;margin-top:32px}
+  @media(max-width:640px){.founder-card{grid-template-columns:1fr;text-align:center}}
+  .founder-photo{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dim),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:#000;flex-shrink:0;border:2px solid var(--border-strong)}
+  /* SWAP-SLOT: Replace .founder-photo div with IMG-TAG src=[verified-photo-url] at kickoff.
+     Priority: (1) LinkedIn headshot (2) MarketMakerCRE site (3) IG profile (4) direct file.
+     Do NOT use AI-generated or stock imagery. */
+  .founder-meta .name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--text-primary);margin-bottom:4px}
+  .founder-meta .title{font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .founder-meta p{color:var(--text-secondary);font-size:15px;line-height:1.65}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+  @media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
+  .testi-card{padding:28px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;border-left:3px solid var(--gold)}
+  /* SWAP-SLOT: Replace placeholder testimonial blocks with verified client quotes at kickoff.
+     Pull from: David's LinkedIn recommendations, MarketMakerCRE testimonials page,
+     IG tagged posts, or direct client approval. Do not invent quotes. */
+  .testi-card .quote{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--text-primary);line-height:1.55;margin-bottom:18px}
+  .testi-card .attribution{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .testi-card .attr-sub{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+  /* WHAT AG1 BUILDS */
+  .build-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:32px}
+  @media(max-width:760px){.build-grid{grid-template-columns:1fr}}
+  .build-card{padding:28px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;display:flex;flex-direction:column}
+  .build-card .tag{display:inline-block;padding:4px 12px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:2px;font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;align-self:flex-start}
+  .build-card h3{font-size:20px;margin-bottom:10px;color:var(--text-primary)}
+  .build-card p{color:var(--text-secondary);font-size:14px;line-height:1.65;flex-grow:1}
+  .build-card .outcome{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold-bright);font-style:italic;line-height:1.45}
+
+  /* ANDREI SENDER CARD */
+  .sender-card{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:36px 32px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:3px;margin-top:48px}
+  @media(max-width:640px){.sender-card{grid-template-columns:1fr;text-align:center}}
+  .sender-mono{width:80px;height:80px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#000;flex-shrink:0}
+  .sender-info .name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--text-primary);margin-bottom:4px}
+  .sender-info .title{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .sender-info p{color:var(--text-secondary);font-size:14px;line-height:1.65;margin-bottom:12px}
+  .sender-proof{display:flex;gap:20px;flex-wrap:wrap}
+  @media(max-width:640px){.sender-proof{justify-content:center}}
+  .sender-proof .sp-item{display:flex;flex-direction:column;align-items:flex-start}
+  @media(max-width:640px){.sender-proof .sp-item{align-items:center}}
+  .sender-proof .sp-num{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:600;line-height:1}
+  .sender-proof .sp-label{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted)}
+
+  /* CTA SECTION */
+  .cta-section{padding:80px 0;text-align:center}
+  .cta-box{max-width:680px;margin:0 auto;padding:52px 44px;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:3px}
+  .cta-box h2{font-size:clamp(28px,4vw,42px);margin-bottom:16px;color:var(--text-primary)}
+  .cta-box h2 em{color:var(--gold);font-style:italic}
+  .cta-box p{color:var(--text-secondary);font-size:16px;line-height:1.65;margin-bottom:32px;max-width:540px;margin-left:auto;margin-right:auto}
+  .cta-sub-note{margin-top:18px;font-size:12px;color:var(--text-muted);font-style:italic}
+
+  /* FOOTER */
+  footer{padding:36px 0;border-top:1px solid var(--border)}
+  .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px;max-width:1100px;margin:0 auto;padding:0 28px}
+  .footer-brand{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--gold);letter-spacing:0.06em}
+  .footer-compliance{font-size:11px;color:var(--text-muted);line-height:1.65;max-width:640px}
+  .footer-compliance strong{color:var(--text-secondary)}
+
+  @media(max-width:640px){.footer-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">AG<span>1</span> CONSULTING</div>
+    <a href="https://calendly.com/ag-copy/call-with-andrei" class="nav-cta" target="_blank" rel="noopener">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container-narrow">
+    <div class="eyebrow">Built for David Bizousky &middot; MarketMakerCRE</div>
+    <h1>Five bottlenecks inside<br><em>MarketMakerCRE</em> ranked by<br>revenue impact</h1>
+    <p class="hero-sub">You are funding $50K-$200K in 7-14 days across all 50 states. The top of the funnel is working. The middle is a sieve. Here is where the deal flow is leaking and what I would build to close it.</p>
+    <div class="hero-meta">
+      <span>Commercial Lending</span>
+      <span>&middot;</span>
+      <span>SMB Operators</span>
+      <span>&middot;</span>
+      <span>All 50 States</span>
+    </div>
+    <a href="https://calendly.com/ag-copy/call-with-andrei" class="cta-primary" target="_blank" rel="noopener">Walk Through the Plan</a>
+    <p class="hero-trust">No pitch. We walk the fixes. You decide what is worth building.</p>
+
+    <!-- PROOF BAR -->
+    <div class="proof-bar">
+      <div class="proof-bar-inner">
+        <div class="proof-item">
+          <div class="proof-num">$731K</div>
+          <div class="proof-label">Generated for one client &middot; 6 months</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">180K</div>
+          <div class="proof-label">Follower audience built from zero infrastructure</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">&lt;30</div>
+          <div class="proof-label">Days from zero to running revenue system</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">1</div>
+          <div class="proof-label">Operator. Full-stack. No agency overhead.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section>
+  <div class="container-narrow">
+    <div class="section-eyebrow">The Setup</div>
+    <h2 class="section-title">What I found looking at the<br><em>MarketMakerCRE</em> operation</h2>
+    <div class="overview-prose">
+      <p>You run a multi-vertical operation: fast capital ($50K-$200K, 7-14 days), commercial real estate, and a bundled digital stack (lead gen, web, SEO, AI infrastructure). The lending product is the strongest differentiator in the market right now. Non-bank lenders handle 40%+ of SMB loan volume under $500K and <strong>speed-to-close is the primary purchase driver</strong>.</p>
+      <p>The problem is not the product. The problem is the infrastructure around it. <strong>Inbound applicants who do not qualify today are leaving the pipeline permanently.</strong> Your audience on LinkedIn and IG has no entry point that captures email before they move on. And the multi-service stack creates positioning friction for a cold prospect who is trying to decide whether to reach out.</p>
+      <p>Five bottlenecks. One priority order. <em>The Funding Readiness Scorecard builds the capture layer first. Everything else plugs in downstream.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTLENECKS -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="section-eyebrow">Bottleneck Analysis</div>
+    <h2 class="section-title">Five places deal flow<br>is leaving the pipeline</h2>
+
+    <div class="bot-grid">
+
+      <!-- B1 -->
+      <div class="bot-card">
+        <div class="impact-tag">Priority 1 &middot; Highest Revenue Impact</div>
+        <div>
+          <span class="num">01</span>
+          <h3>Non-Fundable Applicant Leakage</h3>
+        </div>
+        <p>Loan inquiries come in. A meaningful percentage (industry norm: 40-60%) are denied at underwriting due to credit, time-in-business, or revenue documentation. These applicants leave the pipeline with zero follow-up. A declined applicant today is often a qualified applicant in 90-180 days.</p>
+        <div class="cost-callout">
+          <span class="cost-label">What it costs</span>
+          <p>You get paid on closed deals only. The top of the funnel is doing work. <strong>The middle is a sieve.</strong> Without a nurture sequence, every rejected application is potential future revenue that goes to zero or routes to a competitor when they qualify.</p>
+        </div>
+        <div class="impact">AG1 builds a 6-email, 90-day post-decline nurture track. Position you as the advisor who shows them how to become fundable. When they qualify, they book back through you.</div>
+      </div>
+
+      <!-- B2 -->
+      <div class="bot-card">
+        <div class="impact-tag">Priority 2 &middot; Build First</div>
+        <div>
+          <span class="num">02</span>
+          <h3>LinkedIn and IG Audience Has No Entry Point</h3>
+        </div>
+        <p>You have a B2B operator audience on LinkedIn and IG. There is no visible lead magnet, no opt-in, no email capture mechanism. Social audiences are rented. LinkedIn can throttle reach. IG reach is declining. Without an email list, every lead who views your content and does not reach out immediately is gone.</p>
+        <div class="cost-callout">
+          <span class="cost-label">What it costs</span>
+          <p>You cannot segment by funding stage, loan size, or business type. <strong>Every qualified prospect who never hits "apply" is an invisible conversion gap.</strong></p>
+        </div>
+        <div class="impact">AG1 builds a Funding Readiness Scorecard: 60-second self-assessment, email captured on exit, three segmented tracks (ready-now, almost-ready, not-yet). Live in GHL. Distributable via IG bio link, LinkedIn featured section, and email signature.</div>
+      </div>
+
+      <!-- B3 -->
+      <div class="bot-card">
+        <div class="impact-tag">Priority 3 &middot; Positioning Layer</div>
+        <div>
+          <span class="num">03</span>
+          <h3>Multi-Vertical Stack Has No Clear Front Door</h3>
+        </div>
+        <p>You offer CRE, small-business lending, lead gen, web dev, SEO, and AI infrastructure under one roof. Each is legitimate. Combined, they create positioning confusion for a cold prospect. A business owner who needs a loan sees "also does SEO" and wonders if this is a generalist. Neither cold prospect converts cleanly.</p>
+        <div class="cost-callout">
+          <span class="cost-label">What it costs</span>
+          <p><strong>The multi-vertical model is a strength behind the front door, not before it.</strong> Confused prospects do not apply. They find the lender with one clear message.</p>
+        </div>
+        <div class="impact">AG1 builds a single-wedge front-end: "Fast capital for SMB operators" as the entry point. The loan is the hook. The digital stack is the value-add after close. One clear door in.</div>
+      </div>
+
+      <!-- B4 -->
+      <div class="bot-card">
+        <div class="impact-tag">Priority 4 &middot; Trust at Scale</div>
+        <div>
+          <span class="num">04</span>
+          <h3>No Thought Leadership Content Engine</h3>
+        </div>
+        <p>SMB owners choosing a lender want to see that the lender understands their industry, their stage, their constraints. Competitors who publish consistently own the search and AEO results for the queries your prospects ask before they reach out. You are invisible at the moment of intent.</p>
+        <div class="cost-callout">
+          <span class="cost-label">What it costs</span>
+          <p><strong>Trust is the primary purchase driver in financial services.</strong> Without a content engine, every prospect who finds you cold has no authority signal to convert on.</p>
+        </div>
+        <div class="impact">AG1 builds a 30-day capital-first content calendar. LinkedIn-primary, IG secondary. One anchor post per week (how-to, educational) and three supporting short-form posts. Designed for your operator register: direct, numbers-led, no fluff.</div>
+      </div>
+
+      <!-- B5 -->
+      <div class="bot-card">
+        <div class="impact-tag">Priority 5 &middot; Referral Channel</div>
+        <div>
+          <span class="num">05</span>
+          <h3>No Referral and Partner Capture Layer</h3>
+        </div>
+        <p>Accountants, attorneys, and business brokers regularly encounter SMB clients who need fast capital. These referral partners are high-value because their referrals arrive with implied trust. There is no observable mechanism to recruit, track, or reward referral partners.</p>
+        <div class="cost-callout">
+          <span class="cost-label">What it costs</span>
+          <p><strong>A single accountant who refers 2-3 loan applicants per quarter is a significant revenue lever.</strong> Without referral infrastructure, this channel produces nothing.</p>
+        </div>
+        <div class="impact">AG1 builds a 3-email partner onboarding sequence and a partner-specific landing page explaining referral economics and your turnaround credibility. Partners receive a unique tracking link. CRM segment in GHL for partner-sourced leads.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DELIVERABLE: LANDING PAGE LINK -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Sample Deliverable</div>
+    <h2 class="section-title">See what the<br><em>Funding Readiness</em> page looks like</h2>
+    <p class="section-sub">The scorecard landing page is the first build. It captures email, self-qualifies by loan intent, and routes to the right nurture track automatically.</p>
+
+    <a href="https://andrei170.github.io/themrbiz-landing/" class="deliverable-featured" target="_blank" rel="noopener">
+      <div class="featured-thumb-wrap">
+        <div class="featured-thumb-placeholder">
+          <div class="ph-eyebrow">MarketMakerCRE</div>
+          <div class="ph-headline">Funding Readiness Scorecard</div>
+          <div class="ph-sub">60-second self-assessment for SMB operators</div>
+        </div>
+        <div class="featured-overlay">View the Sample Page</div>
+      </div>
+      <div class="featured-info">
+        <div class="tag">Sample Deliverable</div>
+        <h3>Funding Readiness Scorecard Landing Page</h3>
+        <p>The opt-in mechanism that replaces "DM me." A 60-second self-assessment (revenue, time-in-business, credit band, loan purpose) that captures email and routes to the right track. Ready-now applicants go straight to the application. 90-day prospects go into the post-decline nurture. Not-yet leads go into the education drip.</p>
+        <div class="view-link">View Sample Funding Readiness Scorecard Page &rarr;</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- VSL SECTION -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">VSL Preview</div>
+    <h2 class="section-title">The front-end video asset<br>we would build for <em>your funnel</em></h2>
+    <p class="section-sub">The VSL plays above the fold on the Funding Readiness page. Operator-to-operator register. No hype. No lifestyle visuals. Qualifies the viewer, establishes your track record, and drives scorecard completion.</p>
+    <div class="vsl-wrap">
+      <div class="vsl-poster">
+        <div class="vsl-eyebrow">MarketMakerCRE &middot; Front-End VSL</div>
+        <div class="vsl-headline">Working capital in 7-14 days. $50K-$200K. All 50 states.</div>
+        <div class="vsl-sub-text">Find out if you qualify in 60 seconds.</div>
+        <!-- SWAP-SLOT: Replace this poster block with embedded Loom or Vimeo once David records the VSL script.
+             Script provided separately. Estimated recording time at normal pace: 9-11 minutes.
+             IMG-TAG src=[david-headshot-or-commercial-graphic] alt="David Bizousky - MarketMakerCRE VSL thumbnail" -->
+        <div class="vsl-play-ring" role="img" aria-label="VSL preview placeholder"></div>
+      </div>
+      <p class="vsl-caption">VSL script is ready. David records. AG1 produces. Full Loom link provided on kickoff call.</p>
+      <div class="vsl-attr">Hook-to-CTA runtime: approximately 9-11 minutes &middot; 60-second short-form cut for IG/LinkedIn</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT AG1 BUILDS -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">The Build Plan</div>
+    <h2 class="section-title">What AG1 ships<br>for <em>MarketMakerCRE</em></h2>
+    <p class="section-sub">Priority order: the Funding Readiness Scorecard goes live first. Everything else plugs in downstream from that capture layer.</p>
+    <div class="build-grid">
+      <div class="build-card">
+        <div class="tag">Phase 1 &middot; Capture</div>
+        <h3>Funding Readiness Scorecard</h3>
+        <p>60-second self-assessment quiz. Revenue, time-in-business, credit band, loan purpose, amount, state. Email captured on exit. Score outputs a plain-English read on fundability. Three segmented tracks: ready-now, almost-ready, not-yet. Built in GHL. Live in your IG bio and LinkedIn featured section.</p>
+        <div class="outcome">Turns passive social audience into a segmented, owned email list.</div>
+      </div>
+      <div class="build-card">
+        <div class="tag">Phase 1 &middot; Nurture</div>
+        <h3>Post-Decline Email Sequence</h3>
+        <p>6-email, 90-day drip for applicants who do not qualify today. Positions you as the advisor who shows them what needs to change. Monthly check-in. When they qualify in 90 days, they book back through you, not through a Google search. CRM automation in GHL.</p>
+        <div class="outcome">Converts your current loss rate into a future deal pipeline.</div>
+      </div>
+      <div class="build-card">
+        <div class="tag">Phase 2 &middot; Positioning</div>
+        <h3>Single-Wedge Front-End Layer</h3>
+        <p>Capital first. Digital stack as the value-add after close. A landing page with one clear message: "We fund your business in 7-14 days. Then we build the systems that put the capital to work." One door in. Multi-vertical strength stays behind the door where it converts.</p>
+        <div class="outcome">Removes the positioning friction that stops cold prospects from applying.</div>
+      </div>
+      <div class="build-card">
+        <div class="tag">Phase 3 &middot; Distribution</div>
+        <h3>Capital-First Content Calendar</h3>
+        <p>30-day editorial calendar. LinkedIn-primary, IG secondary. One anchor post per week (funding timelines, SBA vs. alternative, how to build business credit in 90 days). Three supporting short-form posts per week. Your register: direct, numbers-led. No fluff. No guru language.</p>
+        <div class="outcome">Builds thought leadership and AEO presence in the SMB lending space within 60-90 days.</div>
+      </div>
+      <div class="build-card">
+        <div class="tag">Phase 4 &middot; Referral</div>
+        <h3>Partner Referral Infrastructure</h3>
+        <p>3-email onboarding sequence for accountants, attorneys, and business brokers. Partner-specific landing page explaining referral economics and your turnaround track record. Unique tracking links. GHL segment for partner-sourced leads.</p>
+        <div class="outcome">Opens a high-trust inbound channel that compounds with each new partner onboarded.</div>
+      </div>
+      <div class="build-card">
+        <div class="tag">Tech Stack &middot; Delivery</div>
+        <h3>GHL CRM Build + Automation</h3>
+        <p>Full GoHighLevel infrastructure: scorecard intake, post-decline automation, partner tracking, segmented drip sequences, and application pipeline. All automated. You focus on closing deals. The system handles routing, follow-up, and re-engagement.</p>
+        <div class="outcome">One build. Runs without manual intervention after go-live.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER BLOCK -->
+<section>
+  <div class="container-narrow">
+    <div class="section-eyebrow">About David</div>
+    <h2 class="section-title">The operator behind<br><em>MarketMakerCRE</em></h2>
+    <div class="founder-card">
+      <div class="founder-photo">DB</div>
+      <!-- SWAP-SLOT: Replace the .founder-photo div above with IMG-TAG src=[verified-headshot-url]
+           at kickoff. Priority: (1) LinkedIn (2) MarketMakerCRE site (3) IG (4) direct file.
+           Never use AI-generated or stock imagery. -->
+      <div class="founder-meta">
+        <div class="name">David R. Bizousky</div>
+        <div class="title">Founder, MarketMakerCRE &middot; @themrbiz</div>
+        <p>David operates in commercial real estate and small-business lending across all 50 states. $50K-$200K funding decisions in 7-14 business days. No 45-day bank wait. No two-year-history requirement. And for applicants who are not ready yet: a clear read on what needs to change and a check-in when their profile improves.</p>
+        <p>The digital services stack (lead gen, web, SEO, AI infrastructure) is not a separate business. It is the growth layer for funded operators who need the capital to work faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Client Outcomes</div>
+    <h2 class="section-title">What funded operators say<br>about working with <em>David</em></h2>
+    <!-- SWAP-SLOT: Replace all three placeholder testimonial cards below with verified client
+         quotes at kickoff. Sources: David's LinkedIn recommendations, MarketMakerCRE testimonial
+         page, IG tagged posts, or direct client written approval. Do not publish any quote without
+         explicit client authorization. -->
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="quote">"SWAP-SLOT: Verified client quote goes here. Pull from LinkedIn recommendations or direct approval from David's funded clients."</div>
+        <div class="attribution">Client Name</div>
+        <div class="attr-sub">Business Type &middot; Location</div>
+      </div>
+      <div class="testi-card">
+        <div class="quote">"SWAP-SLOT: Verified client quote goes here. Pull from LinkedIn recommendations or direct approval from David's funded clients."</div>
+        <div class="attribution">Client Name</div>
+        <div class="attr-sub">Business Type &middot; Location</div>
+      </div>
+      <div class="testi-card">
+        <div class="quote">"SWAP-SLOT: Verified client quote goes here. Pull from LinkedIn recommendations or direct approval from David's funded clients."</div>
+        <div class="attribution">Client Name</div>
+        <div class="attr-sub">Business Type &middot; Location</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANDREI SENDER CARD -->
+<section>
+  <div class="container-narrow">
+    <div class="section-eyebrow">Who Built This</div>
+    <h2 class="section-title">About <em>AG1 Consulting</em></h2>
+    <div class="sender-card">
+      <div class="sender-mono">AG</div>
+      <div class="sender-info">
+        <div class="name">Andrei Givero</div>
+        <div class="title">Founder, AG1 Consulting Ltd</div>
+        <p>One-person full-stack marketing agency. Funnels, copy, VSLs, email, landing pages, GHL buildouts, and tech integrations. Powered by AI. No agency overhead. Revenue share model: I only earn when the build produces.</p>
+        <p>Reached out in March on the IG side. Took another look at the MarketMakerCRE setup since then. Three fixes I would start with are detailed above.</p>
+        <div class="sender-proof">
+          <div class="sp-item">
+            <div class="sp-num">$731K</div>
+            <div class="sp-label">One client &middot; 6 months</div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-num">&lt;30 days</div>
+            <div class="sp-label">Zero to running system</div>
+          </div>
+          <div class="sp-item">
+            <div class="sp-num">Rev share</div>
+            <div class="sp-label">No retainer. Earn when you earn.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Walk through the <em>three fixes</em></h2>
+      <p>No pitch on the call. We walk the post-decline nurture, the scorecard, and the front-end positioning layer. You decide what is worth building first.</p>
+      <a href="https://calendly.com/ag-copy/call-with-andrei" class="cta-primary" target="_blank" rel="noopener">Book the Call</a>
+      <p class="cta-sub-note">No preparation needed. No commitment required. The breakdown is on the page above.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">AG1 CONSULTING LTD</div>
+    <div class="footer-compliance">
+      <strong>Compliance notice:</strong> Outcomes depend on individual qualification, credit profile, and business stage. No guarantee of approval or specific funding amount. AG1 Consulting Ltd builds the marketing funnel only; financial services are delivered exclusively by MarketMakerCRE and its lending partners. AG1 Consulting Ltd is not a lender, broker, or financial services provider. Results referenced on this page were generated for unrelated clients in different verticals and are not a projection of lending or marketing outcomes for any specific business.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
